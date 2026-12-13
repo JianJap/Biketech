@@ -7,6 +7,55 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <!-- LOGIN OVERLAY (POO AuthService + Cuentas Demo) -->
+  <div id="login-overlay" class="login-overlay visible">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="brand-logo">🚲</div>
+        <div>
+          <h2 style="font-size:17px;font-weight:800;">CicloTaller Pro • SGIP-BikeTech (POO)</h2>
+          <p style="font-size:12px;color:#cbd5e1;">Sistema Orientado a Objetos para Servicio Técnico de Bicicletas</p>
+        </div>
+      </div>
+      <div class="login-body">
+        <div id="login-error" class="login-error"></div>
+        <form onsubmit="window.app.onLoginSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Correo Corporativo (Cuenta Demo)</label>
+            <input type="email" id="login-email" class="form-control" value="admin@ciclotaller.co" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contraseña</label>
+            <input type="password" id="login-password" class="form-control" value="Admin2026*" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:9px 14px;">🔐 Iniciar Sesión Segura (JWT / RBAC)</button>
+        </form>
+
+        <div class="demo-creds-box">
+          <div class="demo-creds-title">Cuentas Demo Disponibles (Clic para autocompletar)</div>
+          <div class="demo-creds-grid">
+            <button type="button" class="demo-cred-btn" onclick="window.app.fillDemoCredentials('ADMIN')">
+              <strong>Administrador General</strong>
+              <span>admin@ciclotaller.co / Admin2026*</span>
+            </button>
+            <button type="button" class="demo-cred-btn" onclick="window.app.fillDemoCredentials('MECANICO')">
+              <strong>Técnico Mecánico Líder</strong>
+              <span>mecanico@ciclotaller.co / Mecanico2026*</span>
+            </button>
+            <button type="button" class="demo-cred-btn" onclick="window.app.fillDemoCredentials('CAJERO')">
+              <strong>Recepcionista / Cajero POS</strong>
+              <span>cajero@ciclotaller.co / Cajero2026*</span>
+            </button>
+            <button type="button" class="demo-cred-btn" onclick="window.app.fillDemoCredentials('ALMACEN')">
+              <strong>Almacenista de Repuestos</strong>
+              <span>almacen@ciclotaller.co / Almacen2026*</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="app-layout">
     <!-- SIDEBAR -->
     <aside class="sidebar">
@@ -21,43 +70,43 @@
       <div class="nav-section-label">Módulos por Historia de Usuario</div>
       <ul class="nav-list">
         <li class="nav-item">
-          <button class="nav-btn active" data-screen="hu01" onclick="switchScreen('hu01')">
+          <button class="nav-btn active" data-screen="hu01" onclick="window.app.switchScreen('hu01')">
             <span class="nav-btn-left"><span class="nav-icon">🔐</span> Seguridad y Roles RBAC</span>
             <span class="hu-pill">HU-01</span>
           </button>
         </li>
         <li class="nav-item">
-          <button class="nav-btn" data-screen="hu02" onclick="switchScreen('hu02')">
+          <button class="nav-btn" data-screen="hu02" onclick="window.app.switchScreen('hu02')">
             <span class="nav-btn-left"><span class="nav-icon">📋</span> Recepción y Órdenes OST</span>
             <span class="hu-pill">HU-02</span>
           </button>
         </li>
         <li class="nav-item">
-          <button class="nav-btn" data-screen="hu03" onclick="switchScreen('hu03')">
+          <button class="nav-btn" data-screen="hu03" onclick="window.app.switchScreen('hu03')">
             <span class="nav-btn-left"><span class="nav-icon">🔧</span> Flujo Taller y Repuestos</span>
             <span class="hu-pill">HU-03</span>
           </button>
         </li>
         <li class="nav-item">
-          <button class="nav-btn" data-screen="hu04" onclick="switchScreen('hu04')">
+          <button class="nav-btn" data-screen="hu04" onclick="window.app.switchScreen('hu04')">
             <span class="nav-btn-left"><span class="nav-icon">⚙️</span> Catálogo y Kardex ACID</span>
             <span class="hu-pill">HU-04</span>
           </button>
         </li>
         <li class="nav-item">
-          <button class="nav-btn" data-screen="hu05" onclick="switchScreen('hu05')">
+          <button class="nav-btn" data-screen="hu05" onclick="window.app.switchScreen('hu05')">
             <span class="nav-btn-left"><span class="nav-icon">🚚</span> Proveedores y Compras</span>
             <span class="hu-pill">HU-05</span>
           </button>
         </li>
         <li class="nav-item">
-          <button class="nav-btn" data-screen="hu06" onclick="switchScreen('hu06')">
+          <button class="nav-btn" data-screen="hu06" onclick="window.app.switchScreen('hu06')">
             <span class="nav-btn-left"><span class="nav-icon">💳</span> POS, Impuestos y Caja</span>
             <span class="hu-pill">HU-06</span>
           </button>
         </li>
         <li class="nav-item">
-          <button class="nav-btn" data-screen="hu07" onclick="switchScreen('hu07')">
+          <button class="nav-btn" data-screen="hu07" onclick="window.app.switchScreen('hu07')">
             <span class="nav-btn-left"><span class="nav-icon">📊</span> Dashboard y Reportes</span>
             <span class="hu-pill">HU-07</span>
           </button>
@@ -89,13 +138,14 @@
           </div>
           <div class="role-switcher-wrap">
             <span class="role-switcher-label">Simular Rol RBAC:</span>
-            <select id="role-switcher" class="role-select" onchange="changeRole(this.value)">
+            <select id="role-switcher" class="role-select" onchange="window.app.onChangeRole(this.value)">
               <option value="ADMIN">Administrador General</option>
               <option value="MECANICO">Técnico Mecánico Líder</option>
               <option value="CAJERO">Recepcionista / Cajero POS</option>
               <option value="ALMACEN">Almacenista de Repuestos</option>
             </select>
           </div>
+          <button type="button" class="btn-logout" onclick="window.app.onLogout()">Salir / Login</button>
         </div>
       </header>
 
@@ -244,7 +294,7 @@
                 <span class="badge badge-info">Ingreso a Taller</span>
               </div>
               <div class="card-body">
-                <form onsubmit="createServiceOrder(event)">
+                <form onsubmit="window.app.onCreateServiceOrder(event)">
                   <div class="form-grid">
                     <div class="form-group full">
                       <label class="form-label">Nombre Completo del Propietario *</label>
@@ -305,7 +355,7 @@
             <div class="card">
               <div class="card-header">
                 <div class="card-title">📋 Órdenes de Servicio Técnico Activas e Históricas (CA-02.2, CA-02.3)</div>
-                <input type="text" id="hu02-search" class="form-control" style="width:250px;" placeholder="🔍 Filtrar por OST, cliente, serial, marca..." oninput="renderHU02()">
+                <input type="text" id="hu02-search" class="form-control" style="width:250px;" placeholder="🔍 Filtrar por OST, cliente, serial, marca..." oninput="window.app.renderHU02()">
               </div>
               <div class="card-body table-wrap">
                 <table class="data-table">
@@ -380,7 +430,7 @@
                 <p style="font-size:12px;color:#475569;margin-bottom:10px;">
                   Al asignar un repuesto a la orden de servicio activa, el sistema valida la disponibilidad en tiempo real, ejecuta una transacción atómica (ACID) descontando las unidades del inventario y genera el movimiento inmutable en el Kardex.
                 </p>
-                <form onsubmit="assignPartToOst(event)">
+                <form onsubmit="window.app.onAssignPartToOst(event)">
                   <div class="form-group">
                     <label class="form-label">Seleccionar Repuesto o Insumo del Catálogo de Ciclismo</label>
                     <select id="hu03-part-select" class="form-control"></select>
@@ -561,10 +611,10 @@
                 <span class="badge badge-success">Caja Mostrador Activa</span>
               </div>
               <div class="card-body">
-                <form onsubmit="registerInternalPayment(event)">
+                <form onsubmit="window.app.onRegisterInternalPayment(event)">
                   <div class="form-group">
                     <label class="form-label">Orden de Servicio Técnico Lista para Liquidar</label>
-                    <select class="form-control" onchange="state.selectedPosOstId=this.value;renderHU06();">
+                    <select class="form-control" onchange="window.app.onSelectPosOrder(this.value)">
                       <option value="OST-2026-0101">OST-2026-0101 — Mauricio Restrepo (Trek Marlin 7 • Lista para Entrega)</option>
                       <option value="OST-2026-0102">OST-2026-0102 — Diana Carolina Pineda (Specialized Allez E5)</option>
                       <option value="OST-2026-0103">OST-2026-0103 — Camilo Andrés Mora (Giant Talon 1)</option>
@@ -574,7 +624,7 @@
                   <div class="form-grid">
                     <div class="form-group">
                       <label class="form-label">Descuento Comercial Autorizado (%)</label>
-                      <input type="number" id="pos-discount-pct" class="form-control" value="5" min="0" max="30" oninput="renderHU06()">
+                      <input type="number" id="pos-discount-pct" class="form-control" value="5" min="0" max="30" oninput="window.app.renderHU06()">
                     </div>
                     <div class="form-group">
                       <label class="form-label">Tarifa de Impuesto Interno Aplicada</label>
@@ -599,7 +649,7 @@
 
                   <div style="display:flex;gap:8px;">
                     <button type="submit" class="btn btn-primary" style="flex:1;">✅ Confirmar Pago y Entregar Bicicleta</button>
-                    <button type="button" class="btn btn-outline" onclick="showToast('Estructura JSON/XML contable exportada correctamente.')">📤 Exportar JSON/XML</button>
+                    <button type="button" class="btn btn-outline" onclick="window.app.onExportStructuredData('JSON')">📤 Exportar JSON/XML</button>
                   </div>
                 </form>
               </div>
@@ -709,8 +759,8 @@
               <div class="card-header">
                 <div class="card-title">👨‍🔧 Productividad por Técnico Mecánico y Exportación de Reportes (CA-07.2, CA-07.3)</div>
                 <div style="display:flex;gap:6px;">
-                  <button class="btn btn-outline btn-sm" onclick="showToast('Reporte CSV exportado exitosamente.')">📥 Exportar CSV</button>
-                  <button class="btn btn-primary btn-sm" onclick="showToast('Reporte Ejecutivo PDF generado.')">📄 Exportar PDF</button>
+                  <button class="btn btn-outline btn-sm" onclick="window.app.showToast('Reporte CSV exportado exitosamente.')">📥 Exportar CSV</button>
+                  <button class="btn btn-primary btn-sm" onclick="window.app.showToast('Reporte Ejecutivo PDF generado.')">📄 Exportar PDF</button>
                 </div>
               </div>
               <div class="card-body">
@@ -755,10 +805,28 @@
 
   <!-- Toast -->
   <div id="app-toast" class="toast-box">
-    <span>✅</span>
+    <span id="app-toast-icon">✅</span>
     <span id="app-toast-text">Operación completada</span>
   </div>
 
-  <script src="js/app.js"></script>
+  <!-- Modelos POO -->
+  <script src="js/models/BaseEntity.js"></script>
+  <script src="js/models/UserRole.js"></script>
+  <script src="js/models/Bicycle.js"></script>
+  <script src="js/models/SparePart.js"></script>
+  <script src="js/models/ServiceOrder.js"></script>
+  <script src="js/models/KardexEntry.js"></script>
+  <script src="js/models/PurchaseOrder.js"></script>
+  <script src="js/models/PosTransaction.js"></script>
+  <script src="js/models/AuditLog.js"></script>
+
+  <!-- Servicios POO -->
+  <script src="js/services/AuthService.js"></script>
+  <script src="js/services/InventoryService.js"></script>
+  <script src="js/services/WorkshopService.js"></script>
+  <script src="js/services/PosService.js"></script>
+
+  <!-- Controlador Principal -->
+  <script src="js/controllers/AppController.js"></script>
 </body>
 </html>
